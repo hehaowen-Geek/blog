@@ -7,7 +7,6 @@ type: tech
 categories: [技术]
 tags: [Docker, 容器, Linux, 学习方法, 运维, 入门]
 draft: false
-permalink: /2026/docker
 ---
 
 ## 前言

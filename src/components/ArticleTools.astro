@@ -1,0 +1,21 @@
+---
+---
+<div class="tools-row">
+	<button id="copy-link" type="button">复制本页链接</button>
+	<a href="#main">回到顶部</a>
+</div>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('#copy-link')
+	button?.addEventListener('click', async () => {
+		const original = button.textContent
+		try {
+			await navigator.clipboard.writeText(location.href)
+			button.textContent = '已复制'
+		}
+		catch {
+			button.textContent = '复制失败，请手动复制地址栏链接'
+		}
+		setTimeout(() => { button.textContent = original }, 1600)
+	})
+</script>

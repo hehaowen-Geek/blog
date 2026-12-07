@@ -1,0 +1,6 @@
+---
+import Site from '../layouts/Site.astro'
+import Listing from '../components/Listing.vue'
+import { articles, summary } from '../lib/articles'
+---
+<Site title="归档"><Listing posts={(await articles()).map(summary)} archive client:load/></Site>

@@ -1,0 +1,6 @@
+---
+import Site from '../layouts/Site.astro'
+import { articles, summary } from '../lib/articles'
+const posts = (await articles('previews/')).map(summary)
+---
+<Site title="预览" noindex><h1>预览</h1>{posts.length ? posts.map(p => <p><a href={p.path}>{p.title}</a></p>) : <p>暂无预览文章。</p>}</Site>

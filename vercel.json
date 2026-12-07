@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/api/stats", "destination": "/api/stats.json" }],
+  "redirects": [
+    {"source":"/2026/2025-7","destination":"/2026/河南中职技能大赛网络建设与运维第七套模块二","permanent":true},
+    {"source":"/2026/2025","destination":"/2026/河南中职技能大赛网络建设与运维第七套模块三","permanent":true},
+    {"source":"/2026/docker","destination":"/2026/Docker入门与项目部署","permanent":true},
+    {"source":"/2026/example","destination":"/2026/组件样式示例","permanent":true},
+    {"source":"/2026/qwb","destination":"/2026/第十届强网杯网络安全大赛","permanent":true},
+    {"source":"/2026/linux","destination":"/2026/Linux学习指南","permanent":true},
+    {"source":"/2026/wp","destination":"/2026/河南省第十届御网杯网络安全大赛题解","permanent":true},
+    {"source":"/2026/\\(\\)","destination":"/2026/我的装备","permanent":true},
+    {"source":"/2026","destination":"/2026/Windows系统优化","permanent":true},
+    {"source":"/2026/giscus-comments","destination":"/2026/博客接入Giscus评论系统","permanent":true},
+    {"source":"/2026/ctf","destination":"/2026/网络安全与CTF入门学习计划","permanent":true},
+    {"source":"/2026/claude-code-deepseek","destination":"/2026/ClaudeCode与DeepSeek部署教程","permanent":true},
+    { "source": "/favicon.ico", "destination": "https://img.hehaowen.com.cn/image/avatar/%E5%8B%87%E5%A4%AA.png", "permanent": true }
+  ]
+}

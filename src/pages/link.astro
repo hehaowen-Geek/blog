@@ -1,0 +1,73 @@
+---
+import { getEntry, render } from 'astro:content'
+import feeds from '../../app/feeds'
+import { myFeed } from '../../blog.config'
+import Site from '../layouts/Site.astro'
+import Comments from '../components/Comments.astro'
+import ArticleTools from '../components/ArticleTools.astro'
+
+const entry = await getEntry('pages', 'link')
+const body = entry && await render(entry)
+const Content = body?.Content
+const groups = feeds as Array<{ name: string, desc?: string, entries: Array<{ author: string, sitenick?: string, title?: string, desc?: string, link: string, feed?: string, icon?: string, avatar?: string }> }>
+const total = groups.reduce((count, group) => count + group.entries.length, 0)
+---
+<Site title="友链">
+<div class="links-page">
+	<header class="page-head">
+		<h1>友链</h1>
+		<p>共 {total} 位朋友 · 欢迎交换友链，一起记录、分享与成长。</p>
+	</header>
+
+	{groups.map(group => (
+		<section class="link-group">
+			<header class="group-head">
+				<h2>{group.name}</h2>
+				<span class="count">{group.entries.length}</span>
+				{group.desc && <p>{group.desc}</p>}
+			</header>
+			<div class="friends">
+				{group.entries.map((friend) => {
+					const name = friend.title || friend.sitenick || friend.author || '友链'
+					const avatar = friend.avatar || friend.icon
+					return (
+						<a class="friend-card" href={friend.link} target="_blank" rel="noopener nofollow" title={friend.desc || name}>
+							<span class="friend-avatar">
+								<span class="friend-initial" aria-hidden="true">{name.slice(0, 1)}</span>
+								{avatar && <img src={avatar} alt="" loading="lazy" onerror="this.style.opacity='0'"/>}
+							</span>
+							<span class="friend-text">
+								<strong>{name}</strong>
+								<small>{friend.desc || friend.link}</small>
+							</span>
+						</a>
+					)
+				})}
+			</div>
+		</section>
+	))}
+
+	<section class="link-group">
+		<header class="group-head">
+			<h2>我的博客信息</h2>
+		</header>
+		<dl class="info-card">
+			<dt>名称</dt><dd>{myFeed.title}</dd>
+			<dt>描述</dt><dd>{myFeed.desc}</dd>
+			<dt>链接</dt><dd><a href={myFeed.link}>{myFeed.link}</a></dd>
+			<dt>头像</dt><dd><code>{myFeed.avatar}</code></dd>
+			<dt>订阅</dt><dd><a href={myFeed.feed}>{myFeed.feed}</a></dd>
+		</dl>
+	</section>
+
+	<section class="link-group apply-panel">
+		<header class="group-head">
+			<h2>申请友链</h2>
+		</header>
+		<div class="prose">{Content && <Content/>}</div>
+	</section>
+
+	<ArticleTools/>
+	<Comments term="/link"/>
+</div>
+</Site>

@@ -79,11 +79,3 @@ catalogs:
     temporal-polyfill: ^0.3.2
 
 engineStrict: true
-
-patchedDependencies:
-  '@nuxt/image': patches/@nuxt__image.patch
-  '@nuxtjs/mdc': patches/@nuxtjs__mdc.patch
-  '@vue/shared': patches/@vue__shared.patch
-  plain-shiki: patches/plain-shiki.patch
-
-shamefullyHoist: true

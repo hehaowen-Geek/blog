@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content'
+import Site from '../layouts/Site.astro'
+import Comments from '../components/Comments.astro'
+import ArticleTools from '../components/ArticleTools.astro'
+import { articles, pathOf, summary } from '../lib/articles'
+import { articleRedirects } from '../lib/article-redirects.mjs'
+import blog from '../../blog.config'
+import 'katex/dist/katex.min.css'
+export async function getStaticPaths() {
+	const entries = [...await articles(), ...await articles('previews/')]
+	const seen = new Set<string>()
+	return entries.map((entry, i) => {
+		const path = pathOf(entry)
+		if (seen.has(path)) throw new Error('重复文章地址，请设置 permalink: ' + path)
+		seen.add(path)
+		return { params: { path: path.slice(1) }, props: { entry, previous: i > 0 ? summary(entries[i - 1]) : null, next: entries[i + 1] ? summary(entries[i + 1]) : null } }
+	})
+}
+const { entry, previous, next } = Astro.props
+const post = summary(entry)
+const discussion = articleRedirects.find(rule => rule.to === post.path)?.from ?? post.path
+const { Content, headings } = await render(entry)
+---
+<Site title={post.title} description={post.description} image={post.image} type="article" noindex={entry.id.startsWith('previews/')}>
+<div class="reading-grid">
+<article class="paper"><header class="post-head"><p class="meta">{post.categories.join(' / ')} · <time>{post.date.slice(0,10)}</time></p>
+<h1>{post.title}</h1>{post.description && <p class="lead">{post.description}</p>}
+{post.image && <img class="cover" src={post.image} alt=""/>}</header>
+<div class="prose"><Content/></div><ArticleTools/>
+{entry.data.references?.length && <section><h2>参考链接</h2><ul>{entry.data.references.map(r => <li><a href={r.link}>{r.title}</a></li>)}</ul></section>}
+<footer><p class="meta">{post.tags.join(' · ')}</p><p>本文采用 <a href={blog.copyright.url}>{blog.copyright.abbr}</a> 许可协议，转载请注明出处。</p>
+<nav class="surround">{previous && <a href={previous.path}>← {previous.title}</a>}{next && <a href={next.path}>{next.title} →</a>}</nav></footer>
+<Comments term={discussion}/></article>
+{headings.filter(h => h.depth === 2).length > 0 && <aside class="toc"><h2>本文目录</h2><nav>{headings.filter(h => h.depth === 2).map(h => <a href={'#'+h.slug}>{h.text}</a>)}</nav></aside>}</div></Site>
+
+<script>
+	const lightbox = document.createElement('dialog')
+	lightbox.className = 'lightbox'
+	const lightboxImage = document.createElement('img')
+	lightbox.append(lightboxImage)
+	document.body.append(lightbox)
+	for (const img of document.querySelectorAll<HTMLImageElement>('.prose img')) {
+		if (img.closest('a'))
+			continue
+		img.classList.add('zoomable')
+		img.addEventListener('click', () => {
+			lightboxImage.src = img.currentSrc || img.src
+			lightboxImage.alt = img.alt
+			lightbox.showModal()
+		})
+	}
+	lightbox.addEventListener('click', () => lightbox.close())
+</script>

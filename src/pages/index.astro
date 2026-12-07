@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro'
+import Featured from '../components/Featured.vue'
+import Listing from '../components/Listing.vue'
+import { articles, summary } from '../lib/articles'
+import blog from '../../blog.config'
+const posts = (await articles()).map(summary)
+const featured = posts.filter(p => typeof p.recommend === 'number').sort((a,b) => b.recommend! - a.recommend!)
+---
+<Site><div class="home-grid"><div>{featured.length > 0 && <Featured posts={featured} client:visible/>}
+<Listing posts={posts} client:load/></div>
+<aside class="author"><img src={blog.author.avatar} width="76" height="76" alt=""/><h2>{blog.author.name}</h2><p>{blog.subtitle}</p><a href="/about">关于我 →</a><hr/><a href="/archive">{posts.length} 篇文章</a> · <a href="/atom.xml">订阅</a></aside></div></Site>
