@@ -1,0 +1,27 @@
+---
+import blog from '../../blog.config'
+const { term } = Astro.props
+---
+<section id="comments" aria-label="评论区">
+	<h2>评论区</h2>
+	<p>使用 GitHub 账号登录后即可评论。</p>
+	<div class="discussion" data-term={term} data-repo={blog.giscus.repo} data-repo-id={blog.giscus.repoId} data-category={blog.giscus.category} data-category-id={blog.giscus.categoryId}></div>
+</section>
+<script>
+	for (const host of document.querySelectorAll<HTMLElement>('.discussion')) {
+		const observer = new IntersectionObserver(entries => {
+			if (!entries.some(entry => entry.isIntersecting)) return
+			observer.disconnect()
+			const script = document.createElement('script')
+			script.src = 'https://giscus.app/client.js'
+			script.async = true
+			script.crossOrigin = 'anonymous'
+			Object.assign(script.dataset, host.dataset, {
+				mapping: 'specific', strict: '1', reactionsEnabled: '1', emitMetadata: '0',
+				inputPosition: 'top', theme: document.documentElement.dataset.theme || 'preferred_color_scheme', lang: 'zh-CN',
+			})
+			host.append(script)
+		}, { rootMargin: '200px' })
+		observer.observe(host)
+	}
+</script>

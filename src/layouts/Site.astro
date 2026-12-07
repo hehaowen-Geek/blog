@@ -1,0 +1,96 @@
+---
+import blog from '../../blog.config'
+import '../styles/site.css'
+import Search from '../components/Search.vue'
+import Icon from '../components/Icon.astro'
+const { title, description = blog.description, image = blog.author.avatar, type = 'website', noindex = false } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const url = new URL(path, blog.url)
+const fullTitle = title ? title + ' · ' + blog.title : blog.title
+const nav = [['/', '文章'], ['/about', '关于我'], ['/link', '友链'], ['/archive', '归档']]
+const footerGroups = [
+	{
+		title: '探索',
+		items: [
+			{ icon: 'rss', text: 'Atom 订阅', url: '/atom.xml' },
+			{ icon: 'train', text: '开往 - 博客下一站', url: 'https://www.travellings.cn/go.html' },
+			{ icon: 'home', text: '个人主页', url: blog.author.homepage },
+		],
+	},
+	{
+		title: '社交',
+		items: [
+			{ icon: 'github', text: 'GitHub: 2_haowen_V', url: 'https://github.com/hehaowen-Geek' },
+			{ icon: 'chat', text: 'QQ: 3976400922', url: 'https://qm.qq.com/q/DxiD0vtcdy' },
+			{ icon: 'chat', text: 'WeChat: Hehaowen_TechLab', url: 'https://wechat.com/' },
+			{ icon: 'x', text: 'Twitter: @HaowenV', url: 'https://twitter.com/HaowenV' },
+			{ icon: 'mail', text: blog.author.email, url: `mailto:${blog.author.email}` },
+		],
+	},
+	{
+		title: '信息',
+		items: [
+			{ icon: 'code', text: '本站源码', url: 'https://github.com/hehaowen-Geek/blog' },
+			{ icon: 'book', text: '关于本站', url: '/about' },
+		],
+	},
+]
+---
+<!doctype html>
+<html lang={blog.language}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{fullTitle}</title><meta name="description" content={description}/>
+<link rel="canonical" href={url}/><link rel="icon" href={blog.favicon}/>
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title={blog.title}/>
+<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:type" content={type}/><meta property="og:image" content={image || blog.author.avatar}/>
+{noindex && <meta name="robots" content="noindex,follow"/>}
+<script is:inline>try { const t = localStorage.getItem('blog-theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<slot name="head"/>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="bar"><a class="brand" href="/"><img src={blog.author.avatar} alt="" width="36" height="36"/><span>{blog.title}</span></a>
+<nav aria-label="主导航">{nav.map(([href, name]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}</nav>
+<div class="tools"><Search client:idle/><button id="theme" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div></div></header>
+<main id="main" class="shell"><slot/></main>
+<footer class="foot">
+<nav class="foot-nav" aria-label="页脚导航">{footerGroups.map(group => <div><h2>{group.title}</h2><ul>{group.items.map(item => <li><a href={item.url}><Icon name={item.icon} size={17}/><span>{item.text}</span></a></li>)}</ul></div>)}</nav>
+<p class="copyright">© {new Date().getFullYear()} {blog.author.name} · 由 <a href="https://astro.build/">Astro</a> 构建</p>
+</footer>
+<script>
+	document.querySelector('#theme')?.addEventListener('click', () => {
+		const root = document.documentElement
+		const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+		const theme = current === 'light' ? 'dark' : 'light'
+		root.dataset.theme = theme
+		try { localStorage.setItem('blog-theme', theme) } catch {}
+		document.querySelector<HTMLIFrameElement>('.giscus-frame')?.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app')
+	})
+</script>
+<script>
+	async function copyTip(target: HTMLElement) {
+		const original = target.textContent
+		try {
+			await navigator.clipboard.writeText(target.dataset.copy ?? original ?? '')
+			target.textContent = '已复制'
+		}
+		catch {
+			target.textContent = '复制失败'
+		}
+		setTimeout(() => { target.textContent = original }, 1200)
+	}
+	document.addEventListener('click', (event) => {
+		const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-copy]')
+		if (target)
+			copyTip(target)
+	})
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Enter')
+			return
+		const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-copy]')
+		if (target)
+			copyTip(target)
+	})
+</script>
+</body></html>

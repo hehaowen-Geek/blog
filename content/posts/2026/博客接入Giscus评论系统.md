@@ -6,7 +6,6 @@ updated: 2026-10-29 00:00:00
 type: tech
 categories: [技术]
 tags: [博客, Giscus, GitHub, Nuxt, Vue]
-permalink: /2026/giscus-comments
 draft: false
 ---
 
@@ -26,7 +25,7 @@ draft: false
 
 接入时要先确定：用什么标识把网页和 GitHub 上的讨论关联起来？
 
-这个博客使用文章路径作为标识。例如，本文的路径固定为：
+这个博客使用文章首次发布时的路径作为讨论标识。本文现在的地址是 `/2026/博客接入Giscus评论系统`，Giscus 继续使用原来的标识：
 
 ```text
 /2026/giscus-comments
