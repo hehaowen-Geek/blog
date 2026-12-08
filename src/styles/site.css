@@ -34,6 +34,8 @@
 }
 
 :root {
+	--site-width: 80rem;
+	--site-gutter: clamp(1rem, 2.5vw, 2rem);
 	--font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 	--font-serif: "Source Serif 4", "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
 	--font-mono: "JetBrains Mono", "Cascadia Code", Consolas, Monaco, monospace;
@@ -112,6 +114,9 @@ html {
 }
 
 body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
 	background: var(--c-bg);
 	color: var(--c-text-1);
 	font-family: var(--font-sans);
@@ -252,9 +257,9 @@ button:disabled {
 	display: flex;
 	align-items: center;
 	gap: 1.4rem;
-	max-width: 70rem;
+	width: min(100%, var(--site-width));
 	margin-inline: auto;
-	padding: 0.7rem 1.25rem;
+	padding: 0.7rem var(--site-gutter);
 }
 
 .brand {
@@ -332,16 +337,16 @@ button:disabled {
 
 /* ── Page shell ─────────────────────────────────────── */
 .shell {
-	max-width: 70rem;
+	width: min(100%, var(--site-width));
 	margin-inline: auto;
-	padding: 2.25rem 1.25rem 4rem;
-	min-height: 60vh;
+	padding: 2.25rem var(--site-gutter) 4rem;
+	flex: 1;
 }
 
 .foot {
-	max-width: 70rem;
+	width: min(100%, var(--site-width));
 	margin-inline: auto;
-	padding: 3rem 1.25rem 2.5rem;
+	padding: 3rem var(--site-gutter) 2.5rem;
 	border-block-start: 1px solid var(--c-border);
 	font-size: 0.85rem;
 	color: var(--c-text-2);
@@ -384,7 +389,7 @@ button:disabled {
 
 .foot-nav svg {
 	flex: none;
-	opacity: 0.75;
+	color: inherit;
 }
 
 .foot-bottom {
@@ -423,8 +428,8 @@ button:disabled {
 /* ── Home ───────────────────────────────────────────── */
 .home-grid {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 16rem;
-	gap: 2.5rem;
+	grid-template-columns: minmax(0, 1fr) clamp(15rem, 20vw, 17rem);
+	gap: clamp(1.5rem, 2.5vw, 2rem);
 	align-items: start;
 }
 
@@ -743,7 +748,7 @@ button:disabled {
 	grid-template-columns: minmax(0, 1fr) 13.5rem;
 	gap: 2.75rem;
 	align-items: start;
-	max-width: 64rem;
+	max-width: 66rem;
 	margin-inline: auto;
 }
 
@@ -1333,11 +1338,6 @@ kbd {
 }
 
 /* ── Links page ─────────────────────────────────────── */
-.links-page {
-	max-width: 64rem;
-	margin-inline: auto;
-}
-
 .page-head {
 	margin-block-end: 2.25rem;
 }
