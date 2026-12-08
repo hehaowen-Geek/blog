@@ -38,16 +38,16 @@
 	--font-serif: "Source Serif 4", "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
 	--font-mono: "JetBrains Mono", "Cascadia Code", Consolas, Monaco, monospace;
 
-	--c-bg: #faf9f5;
-	--c-surface: #fffdf8;
-	--c-bg-2: #f2f0e8;
-	--c-bg-3: #eae7dc;
+	--c-bg: #ffffff;
+	--c-surface: #ffffff;
+	--c-bg-2: #f5f5f5;
+	--c-bg-3: #ebebeb;
 	--c-text: #1f1e1d;
 	--c-text-1: #3a3833;
 	--c-text-2: #57544c;
 	--c-text-3: #8b867a;
-	--c-border: #e6e2d6;
-	--c-border-strong: #d6d1c2;
+	--c-border: #e4e4e4;
+	--c-border-strong: #d1d1d1;
 	--c-primary: #c25e3a;
 	--c-primary-hover: #a94d2c;
 	--c-primary-soft: rgb(217 119 87 / 14%);
@@ -309,6 +309,27 @@ button:disabled {
 	border-radius: 999px;
 }
 
+.tools .icon-button {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+}
+
+#theme .sun,
+:root[data-theme="dark"] #theme .moon {
+	display: none;
+}
+
+#theme span {
+	line-height: 0;
+}
+
+:root[data-theme="dark"] #theme .sun {
+	display: inline;
+}
+
 /* ── Page shell ─────────────────────────────────────── */
 .shell {
 	max-width: 70rem;
@@ -366,12 +387,31 @@ button:disabled {
 	opacity: 0.75;
 }
 
-.copyright {
+.foot-bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.6rem 1.5rem;
 	margin-block-start: 2rem;
 	padding-block-start: 1.1rem;
 	border-block-start: 1px solid var(--c-border);
 	color: var(--c-text-3);
 	font-size: 0.8rem;
+}
+
+.foot-stats {
+	margin-inline-start: auto;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.3rem 1rem;
+	color: var(--c-text-2);
+}
+
+.foot-stats b {
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 .copyright a {

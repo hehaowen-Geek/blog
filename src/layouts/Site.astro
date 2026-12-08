@@ -1,4 +1,5 @@
 ---
+import { Temporal } from 'temporal-polyfill'
 import blog from '../../blog.config'
 import '../styles/site.css'
 import Search from '../components/Search.vue'
@@ -8,6 +9,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/'
 const url = new URL(path, blog.url)
 const fullTitle = title ? title + ' · ' + blog.title : blog.title
 const nav = [['/', '文章'], ['/about', '关于我'], ['/link', '友链'], ['/archive', '归档']]
+const launchTime = Temporal.PlainDate.from(blog.timeEstablished).toZonedDateTime(blog.timeZone).epochMilliseconds
 const footerGroups = [
 	{
 		title: '探索',
@@ -52,16 +54,36 @@ const footerGroups = [
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="bar"><a class="brand" href="/"><img src={blog.author.avatar} alt="" width="36" height="36"/><span>{blog.title}</span></a>
 <nav aria-label="主导航">{nav.map(([href, name]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}</nav>
-<div class="tools"><Search client:idle/><button id="theme" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div></div></header>
+<div class="tools"><Search client:idle/><button id="theme" class="icon-button" aria-label="切换明暗主题" title="切换明暗主题"><span class="moon"><Icon name="moon"/></span><span class="sun"><Icon name="sun"/></span></button></div></div></header>
 <main id="main" class="shell"><slot/></main>
 <footer class="foot">
 <nav class="foot-nav" aria-label="页脚导航">{footerGroups.map(group => <div><h2>{group.title}</h2><ul>{group.items.map(item => <li><a href={item.url}><Icon name={item.icon} size={17}/><span>{item.text}</span></a></li>)}</ul></div>)}</nav>
+<div class="foot-bottom">
 <p class="copyright">© {new Date().getFullYear()} {blog.author.name} · 由 <a href="https://astro.build/">Astro</a> 构建</p>
+<div class="foot-stats" role="group" aria-label="站点统计">
+	<span>访问量 <b id="busuanzi_site_pv">—</b></span>
+	<span>访客数 <b id="busuanzi_site_uv">—</b></span>
+	<span>运行时间 <b id="site-uptime" data-start={launchTime}>—</b></span>
+</div>
+</div>
 </footer>
+<script is:inline defer src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"></script>
+<script>
+	const uptime = document.querySelector<HTMLElement>('#site-uptime')
+	if (uptime) {
+		const start = Number(uptime.dataset.start)
+		function updateUptime() {
+			const minutes = Math.max(0, Math.floor((Date.now() - start) / 60000))
+			uptime!.textContent = Math.floor(minutes / 1440) + ' 天 ' + Math.floor(minutes / 60) % 24 + ' 小时 ' + minutes % 60 + ' 分'
+		}
+		updateUptime()
+		setInterval(updateUptime, 60000)
+	}
+</script>
 <script>
 	document.querySelector('#theme')?.addEventListener('click', () => {
 		const root = document.documentElement
-		const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+		const current = root.dataset.theme || 'light'
 		const theme = current === 'light' ? 'dark' : 'light'
 		root.dataset.theme = theme
 		try { localStorage.setItem('blog-theme', theme) } catch {}

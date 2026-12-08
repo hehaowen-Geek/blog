@@ -7,7 +7,7 @@
   "license": "(MIT OR CC-BY-NC-SA-4.0)",
   "homepage": "https://github.com/hehaowen-Geek/blog",
   "engines": {
-    "node": "24.x",
+    "node": "26.x",
     "pnpm": ">=10"
   },
   "scripts": {
