@@ -33,7 +33,7 @@ export async function GET() {
 		id: blog.url, title: blog.title, subtitle: blog.subtitle,
 		updated: entries[0]?.updated ?? instant(blog.timeEstablished),
 		author: { name: blog.author.name, email: blog.author.email, uri: blog.author.homepage },
-		icon: blog.favicon, logo: blog.author.avatar,
+		icon: new URL(blog.favicon, blog.url).href, logo: new URL(blog.author.avatar, blog.url).href,
 		link: [{ '@_href': blog.url }, { '@_rel': 'self', '@_href': new URL('/atom.xml', blog.url).href }],
 		entry: entries,
 	}

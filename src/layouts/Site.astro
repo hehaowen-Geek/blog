@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro'
 const { title, description = blog.description, image = blog.author.avatar, type = 'website', noindex = false } = Astro.props
 const path = Astro.url.pathname.replace(/\/$/, '') || '/'
 const url = new URL(path, blog.url)
+const ogImage = new URL(image || blog.author.avatar, blog.url).href
 const fullTitle = title ? title + ' · ' + blog.title : blog.title
 const nav = [['/', '文章'], ['/about', '关于我'], ['/link', '友链'], ['/archive', '归档']]
 const launchTime = Temporal.PlainDate.from(blog.timeEstablished).toZonedDateTime(blog.timeZone).epochMilliseconds
@@ -46,15 +47,16 @@ const footerGroups = [
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title={blog.title}/>
 <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:type" content={type}/><meta property="og:image" content={image || blog.author.avatar}/>
+<meta property="og:title" content={fullTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:type" content={type}/><meta property="og:image" content={ogImage}/>
 {noindex && <meta name="robots" content="noindex,follow"/>}
 <script is:inline>try { const t = localStorage.getItem('blog-theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<script is:inline>try { if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-ready') } catch {}</script>
 <slot name="head"/>
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="bar"><a class="brand" href="/"><img src={blog.author.avatar} alt="" width="36" height="36"/><span>{blog.title}</span></a>
+<header class="mast"><div class="bar"><a class="brand" href="/" aria-label={blog.title}><img src={blog.author.avatar} alt="" width="36" height="36"/><span>{blog.title}</span></a>
 <nav aria-label="主导航">{nav.map(([href, name]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a>)}</nav>
-<div class="tools"><Search client:idle/><button id="theme" class="icon-button" aria-label="切换明暗主题" title="切换明暗主题"><span class="moon"><Icon name="moon"/></span><span class="sun"><Icon name="sun"/></span></button></div></div></header>
+<div class="tools"><Search client:load/><button id="theme" class="icon-button" aria-label="切换明暗主题" title="切换明暗主题"><span class="moon"><Icon name="moon"/></span><span class="sun"><Icon name="sun"/></span></button></div></div></header>
 <main id="main" class="shell"><slot/></main>
 <footer class="foot">
 <nav class="foot-nav" aria-label="页脚导航">{footerGroups.map(group => <div><h2>{group.title}</h2><ul>{group.items.map(item => <li><a href={item.url}><Icon name={item.icon} size={17}/><span>{item.text}</span></a></li>)}</ul></div>)}</nav>
@@ -78,6 +80,21 @@ const footerGroups = [
 		}
 		updateUptime()
 		setInterval(updateUptime, 60000)
+	}
+</script>
+<script>
+	const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]')
+	if (revealTargets.length) {
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting)
+					continue
+				entry.target.setAttribute('data-visible', '')
+				observer.unobserve(entry.target)
+			}
+		}, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 })
+		for (const target of revealTargets)
+			observer.observe(target)
 	}
 </script>
 <script>

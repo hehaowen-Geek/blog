@@ -21,20 +21,55 @@ const { entry, previous, next } = Astro.props
 const post = summary(entry)
 const discussion = articleRedirects.find(rule => rule.to === post.path)?.from ?? post.path
 const { Content, headings } = await render(entry)
+const outline = headings.filter(h => h.depth <= 3)
+const updated = post.updated && post.updated !== post.date ? post.updated : ''
+const canonical = new URL(post.path, blog.url).href
+const jsonLd = JSON.stringify({
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	'headline': post.title,
+	'description': post.description || undefined,
+	'datePublished': post.date || undefined,
+	'dateModified': post.updated || post.date || undefined,
+	'image': new URL(post.image || blog.author.avatar, blog.url).href,
+	'url': canonical,
+	'mainEntityOfPage': canonical,
+	'inLanguage': blog.language,
+	'keywords': post.tags.join(', ') || undefined,
+	'articleSection': post.categories.join(', ') || undefined,
+	'author': { '@type': 'Person', name: blog.author.name, url: new URL('/about', blog.url).href },
+	'publisher': { '@type': 'Organization', name: blog.title, logo: { '@type': 'ImageObject', url: new URL(blog.author.avatar, blog.url).href } },
+}).replace(/</g, '\\u003c')
 ---
 <Site title={post.title} description={post.description} image={post.image} type="article" noindex={entry.id.startsWith('previews/')}>
+<script type="application/ld+json" slot="head" is:inline set:html={jsonLd}/>
+<div class="article-page">
 <div class="reading-grid">
-<article class="paper"><header class="post-head"><p class="meta">{post.categories.join(' / ')} · <time>{post.date.slice(0,10)}</time></p>
+<header class="post-head"><p class="meta">
+	{post.categories.map((c, i) => <Fragment>{i > 0 ? ' / ' : ''}<a href={`/archive?category=${encodeURIComponent(c)}`}>{c}</a></Fragment>)}
+	{' · '}<time datetime={post.date}>{post.date.slice(0,10)}</time>
+	{updated && <Fragment>{' · '}更新于 <time datetime={updated}>{updated.slice(0,10)}</time></Fragment>}
+</p>
 <h1>{post.title}</h1>{post.description && <p class="lead">{post.description}</p>}
-{post.image && <img class="cover" src={post.image} alt=""/>}</header>
+</header>
+{outline.length > 0 && <nav class="toc" aria-label="本文目录">
+	<h2>本文目录</h2>
+	{outline.map(h => <a class:list={[{ sub: h.depth === 3 }]} href={'#' + h.slug}>{h.text}</a>)}
+</nav>}
+<article class="paper" aria-label={post.title}>
+{post.image && <img class="cover" src={post.image} alt="" decoding="async"/>}
 <div class="prose"><Content/></div><ArticleTools/>
 {entry.data.references?.length && <section><h2>参考链接</h2><ul>{entry.data.references.map(r => <li><a href={r.link}>{r.title}</a></li>)}</ul></section>}
-<footer><p class="meta">{post.tags.join(' · ')}</p><p>本文采用 <a href={blog.copyright.url}>{blog.copyright.abbr}</a> 许可协议，转载请注明出处。</p>
+<footer><p class="meta">{post.tags.map((t, i) => <Fragment>{i > 0 ? ' · ' : ''}<a href={`/archive?tag=${encodeURIComponent(t)}`}>{t}</a></Fragment>)}</p><p>本文采用 <a href={blog.copyright.url}>{blog.copyright.abbr}</a> 许可协议，转载请注明出处。</p>
 <nav class="surround">{previous && <a href={previous.path}>← {previous.title}</a>}{next && <a href={next.path}>{next.title} →</a>}</nav></footer>
 <Comments term={discussion}/></article>
-{headings.filter(h => h.depth === 2).length > 0 && <aside class="toc"><h2>本文目录</h2><nav>{headings.filter(h => h.depth === 2).map(h => <a href={'#'+h.slug}>{h.text}</a>)}</nav></aside>}</div></Site>
+</div></div></Site>
 
 <script>
+	import { followSections } from '../lib/section-nav'
+	const toc = document.querySelector<HTMLElement>('.toc')
+	if (toc) followSections(toc, toc.closest<HTMLElement>('.reading-grid')!, 960)
+
 	const lightbox = document.createElement('dialog')
 	lightbox.className = 'lightbox'
 	const lightboxImage = document.createElement('img')

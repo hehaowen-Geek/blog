@@ -33,8 +33,7 @@ export const GET: APIRoute = async () => {
 		title: `${profile.name} · 个人简介`,
 		section: '关于我',
 		content: [
-			profile.intro, profile.affiliation, profile.major,
-			...profile.education.map(item => `${item.institution} ${item.detail}`),
+			profile.intro,
 			...[...profile.interests, ...profile.projects].map(item => `${item.title} ${item.description}`),
 			...[...profile.publications, ...profile.awards, ...profile.certifications, ...profile.training]
 				.map(item => `${item.title} ${item.detail}`),

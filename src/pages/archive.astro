@@ -3,4 +3,4 @@ import Site from '../layouts/Site.astro'
 import Listing from '../components/Listing.vue'
 import { articles, summary } from '../lib/articles'
 ---
-<Site title="归档"><Listing posts={(await articles()).map(summary)} archive client:load/></Site>
+<Site title="归档" description="按年份浏览全部文章，可按分类和标签筛选。"><Listing posts={(await articles()).map(summary)} archive client:load/></Site>

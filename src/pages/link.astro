@@ -11,7 +11,7 @@ const body = entry && await render(entry)
 const Content = body?.Content
 const total = groups.reduce((count, group) => count + group.entries.length, 0)
 ---
-<Site title="友链">
+<Site title="友链" description="友情链接与本站信息，欢迎交换友链。">
 <div class="links-page">
 	<header class="page-head">
 		<h1>友链</h1>
@@ -19,7 +19,7 @@ const total = groups.reduce((count, group) => count + group.entries.length, 0)
 	</header>
 
 	{groups.map(group => (
-		<section class="link-group">
+		<section class="link-group" data-reveal>
 			<header class="group-head">
 				<h2>{group.name}</h2>
 				<span class="count">{group.entries.length}</span>
@@ -46,7 +46,7 @@ const total = groups.reduce((count, group) => count + group.entries.length, 0)
 		</section>
 	))}
 
-	<section class="link-group">
+	<section class="link-group" data-reveal>
 		<header class="group-head">
 			<h2>我的博客信息</h2>
 		</header>
@@ -54,12 +54,12 @@ const total = groups.reduce((count, group) => count + group.entries.length, 0)
 			<dt>名称</dt><dd>{myFeed.title}</dd>
 			<dt>描述</dt><dd>{myFeed.desc}</dd>
 			<dt>链接</dt><dd><a href={myFeed.link}>{myFeed.link}</a></dd>
-			<dt>头像</dt><dd><code>{myFeed.avatar}</code></dd>
+			<dt>头像</dt><dd><code>{new URL(myFeed.avatar, myFeed.link).href}</code></dd>
 			<dt>订阅</dt><dd><a href={myFeed.feed}>{myFeed.feed}</a></dd>
 		</dl>
 	</section>
 
-	<section class="link-group apply-panel">
+	<section class="link-group apply-panel" data-reveal>
 		<header class="group-head">
 			<h2>申请友链</h2>
 		</header>

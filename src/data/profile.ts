@@ -1,17 +1,11 @@
 /** 个人主页资料；经历、项目与成果可在这里继续补充。 */
 export default {
 	name: '赫浩文（hehaowen）',
-	avatar: 'https://img.hehaowen.com.cn/image/avatar/%E4%B8%AA%E4%BA%BA%E7%94%9F%E6%B4%BB%E7%85%A7.jpg',
-	affiliation: '漯河食品工程职业大学',
-	major: '计算机网络技术专业',
-	intro: '我叫赫浩文（hehaowen），来自漯河食品工程职业大学计算机网络技术专业，关注网络安全与人工智能。这个博客记录我的学习、技术实践与探索，也作为整理项目和研究成果的个人空间。',
+	avatar: '/profile.jpg',
+	intro: '我关注网络安全与人工智能，在这里记录 CTF 比赛复盘、系统运维笔记，以及学习中做过的实验。',
 	interests: [
 		{ title: '网络安全', description: '关注网络与系统安全，记录安全学习、应急响应、安全渗透、CTF 竞赛与攻防实践。' },
 		{ title: '人工智能', description: '探索人工智能技术及其应用，关注人工智能与网络安全的交叉方向。' },
-	],
-	education: [
-		{ institution: '漯河食品工程职业大学', detail: '计算机网络技术专业', period: '' },
-		{ institution: '河南新华电脑学院', detail: '网络安全专业', period: '' },
 	],
 	projects: [] as { title: string, description: string, url?: string }[],
 	publications: [] as { title: string, detail: string, url?: string }[],

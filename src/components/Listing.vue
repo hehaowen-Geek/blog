@@ -2,15 +2,17 @@
 import type { Summary } from '../lib/articles'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 const props = defineProps<{ posts: Summary[], archive?: boolean }>()
-const category = ref(''); const sort = ref<'date' | 'updated'>('date'); const ascending = ref(false); const page = ref(1)
-const categories = computed(() => [...new Set(props.posts.map(p => p.categories[0]))])
-const filtered = computed(() => props.posts.filter(p => !category.value || p.categories[0] === category.value)
+const category = ref(''); const tag = ref(''); const sort = ref<'date' | 'updated'>('date'); const ascending = ref(false); const page = ref(1)
+const categories = computed(() => [...new Set(props.posts.flatMap(p => p.categories))])
+const filtered = computed(() => props.posts.filter(p => (!category.value || p.categories.includes(category.value))
+	&& (!tag.value || p.tags.includes(tag.value)))
 	.sort((a,b) => (ascending.value ? 1 : -1) * a[sort.value].localeCompare(b[sort.value])))
 const total = computed(() => Math.max(1, Math.ceil(filtered.value.length / 10)))
 const visible = computed(() => props.archive ? filtered.value : filtered.value.slice((page.value-1)*10, page.value*10))
 function read() {
 	const params = new URLSearchParams(location.search)
 	category.value = params.get('category') || ''
+	tag.value = params.get('tag') || ''
 	sort.value = params.get('sort') === 'updated' ? 'updated' : 'date'
 	ascending.value = params.get('asc') === 'true'
 	page.value = Math.max(1, Math.min(total.value, Number.parseInt(params.get('page') || '1') || 1))
@@ -18,7 +20,7 @@ function read() {
 function update(next = 1) {
 	page.value = next
 	const url = new URL(location.href)
-	for (const [key, val] of Object.entries({ category: category.value, sort: sort.value === 'date' ? '' : sort.value, asc: ascending.value ? 'true' : '', page: next > 1 ? String(next) : '' })) {
+	for (const [key, val] of Object.entries({ category: category.value, tag: tag.value, sort: sort.value === 'date' ? '' : sort.value, asc: ascending.value ? 'true' : '', page: next > 1 ? String(next) : '' })) {
 		if (val) url.searchParams.set(key, val)
 		else url.searchParams.delete(key)
 	}
@@ -50,11 +52,17 @@ onUnmounted(() => removeEventListener('popstate', read))
         </button>
       </div>
     </header>
+    <p v-if="tag" class="filter-note">
+      正在查看标签 <strong>{{ tag }}</strong>
+      <button type="button" @click="tag = ''; update()">
+        清除
+      </button>
+    </p>
     <template v-for="(post, i) in visible" :key="post.path">
       <h2 v-if="archive && (!i || visible[i - 1][sort].slice(0,4) !== post[sort].slice(0,4))">
         {{ post[sort].slice(0,4) }}
       </h2>
-      <article class="post-row">
+      <article class="post-row" :class="{ 'no-image': !post.image }">
         <div>
           <small>{{ post[sort].slice(0,10) }} · {{ post.categories.join(' / ') }} · {{ post.words }} 字</small><h2><a :href="post.path">{{ post.title }}</a></h2><p v-if="!archive">
             {{ post.description }}
