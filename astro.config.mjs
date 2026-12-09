@@ -16,6 +16,10 @@ export default defineConfig({
 	markdown: {
 		remarkPlugins: [remarkMdc, remarkMath],
 		rehypePlugins: [mdcHtml, rehypeKatex],
-		shikiConfig: { theme: 'github-dark', langAlias: { mdc: 'markdown', asm: 'nasm' } },
+		shikiConfig: {
+			themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+			defaultColor: false,
+			langAlias: { mdc: 'markdown', asm: 'nasm' },
+		},
 	},
 })

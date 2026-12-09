@@ -1098,15 +1098,32 @@ button:disabled {
 	overflow-wrap: anywhere;
 }
 
-.prose pre,
-.prose pre.astro-code {
-	background: var(--c-bg-2) !important;
+.prose pre {
+	background: var(--c-bg-2);
 	border: 1px solid var(--c-border);
 	border-radius: var(--radius-sm);
 	padding: 1.1rem 1.25rem;
 	overflow: auto;
 	font-size: 0.85rem;
 	line-height: 1.6;
+}
+
+.prose .astro-code,
+.prose .astro-code span {
+	color: var(--shiki-light);
+}
+
+.prose pre.astro-code {
+	background-color: var(--shiki-light-bg);
+}
+
+:root[data-theme="dark"] .prose .astro-code,
+:root[data-theme="dark"] .prose .astro-code span {
+	color: var(--shiki-dark);
+}
+
+:root[data-theme="dark"] .prose pre.astro-code {
+	background-color: var(--shiki-dark-bg);
 }
 
 .prose pre code {
