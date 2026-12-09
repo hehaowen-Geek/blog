@@ -18,9 +18,9 @@
     "preview": "astro preview",
     "lint": "eslint && stylelint '**/*.{vue,scss}'",
     "lint:fix": "eslint --fix && stylelint '**/*.{vue,scss}' --fix",
-    "new": "tsx scripts/new-blog",
-    "check:feed": "tsx scripts/framework/get-feed",
-    "check:feed/all": "tsx scripts/framework/check-all-feeds"
+    "new": "tsx scripts/new-blog.ts",
+    "check:feed": "tsx scripts/check-friends.ts",
+    "check:feed/all": "tsx scripts/check-friends.ts --all"
   },
   "dependencies": {
     "@astrojs/vue": "6.0.1",
@@ -36,15 +36,11 @@
     "vue": "^3.5.33"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "catalog:quality",
-    "@clack/prompts": "catalog:util",
-    "@zinkawaii/stylelint-config": "catalog:quality",
-    "es-toolkit": "^1.46.1",
-    "eslint": "catalog:quality",
-    "p-limit": "catalog:util",
-    "strip-ansi": "catalog:util",
-    "stylelint": "catalog:quality",
-    "tsx": "catalog:framework",
-    "typescript": "catalog:framework"
+    "@antfu/eslint-config": "^8.2.0",
+    "@zinkawaii/stylelint-config": "^0.4.0",
+    "eslint": "^10.3.0",
+    "stylelint": "^17.10.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
   }
 }

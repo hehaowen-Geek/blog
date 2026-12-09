@@ -4,38 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-catalogs:
-  framework:
-    tsx:
-      specifier: ^4.21.0
-      version: 4.21.0
-    typescript:
-      specifier: ^6.0.3
-      version: 6.0.3
-  quality:
-    '@antfu/eslint-config':
-      specifier: ^8.2.0
-      version: 8.2.0
-    '@zinkawaii/stylelint-config':
-      specifier: ^0.4.0
-      version: 0.4.0
-    eslint:
-      specifier: ^10.3.0
-      version: 10.3.0
-    stylelint:
-      specifier: ^17.10.0
-      version: 17.10.0
-  util:
-    '@clack/prompts':
-      specifier: ^1.3.0
-      version: 1.3.0
-    p-limit:
-      specifier: ^7.3.0
-      version: 7.3.0
-    strip-ansi:
-      specifier: ^7.2.0
-      version: 7.2.0
-
 importers:
 
   .:
@@ -75,34 +43,22 @@ importers:
         version: 3.5.33(typescript@6.0.3)
     devDependencies:
       '@antfu/eslint-config':
-        specifier: catalog:quality
+        specifier: ^8.2.0
         version: 8.2.0(@typescript-eslint/rule-tester@8.59.1(eslint@10.3.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.59.1(typescript@6.0.3))(@typescript-eslint/utils@8.59.1(eslint@10.3.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.33)(eslint@10.3.0)(typescript@6.0.3)
-      '@clack/prompts':
-        specifier: catalog:util
-        version: 1.3.0
       '@zinkawaii/stylelint-config':
-        specifier: catalog:quality
+        specifier: ^0.4.0
         version: 0.4.0(postcss-html@1.8.1)(postcss@8.5.13)(stylelint@17.10.0(typescript@6.0.3))
-      es-toolkit:
-        specifier: ^1.46.1
-        version: 1.46.1
       eslint:
-        specifier: catalog:quality
+        specifier: ^10.3.0
         version: 10.3.0
-      p-limit:
-        specifier: catalog:util
-        version: 7.3.0
-      strip-ansi:
-        specifier: catalog:util
-        version: 7.2.0
       stylelint:
-        specifier: catalog:quality
+        specifier: ^17.10.0
         version: 17.10.0(typescript@6.0.3)
       tsx:
-        specifier: catalog:framework
+        specifier: ^4.21.0
         version: 4.21.0
       typescript:
-        specifier: catalog:framework
+        specifier: ^6.0.3
         version: 6.0.3
 
 packages:

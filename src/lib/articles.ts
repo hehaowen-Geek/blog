@@ -5,7 +5,7 @@ import blog from '../../blog.config'
 export type Page = CollectionEntry<'pages'>
 export function pathOf(entry: Page) {
 	if (entry.data.permalink) return entry.data.permalink
-	const stem = blog.article.hidePostPrefix ? entry.id.replace(/^posts\//, '') : entry.id
+	const stem = entry.id.replace(/^posts\//, '')
 	return '/' + stem.normalize('NFC')
 }
 

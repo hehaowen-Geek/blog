@@ -1,101 +1,44 @@
-import type { APIRoute } from 'astro'
 import XmlBuilder from 'fast-xml-builder'
 import { Temporal } from 'temporal-polyfill'
-import blogConfig from '../../blog.config'
-import packageJson from '../../package.json'
-import { articles, pathOf, summary } from '../lib/articles'
+import blog from '../../blog.config'
+import { articles, summary } from '../lib/articles'
 
-export const prerender = true
-
-const builder = new XmlBuilder({
-	attributeNamePrefix: '$',
-	cdataPropName: '$',
-	format: true,
-	ignoreAttributes: false,
-	textNodeName: '_',
-})
-
-function formatIsoDate(date?: string) {
-	if (!date)
-		return undefined
+function instant(value: string) {
 	try {
-		const plain = Temporal.PlainDate.from(date.slice(0, 10))
-		const time = date.length > 10 ? Temporal.PlainTime.from(date.slice(11, 19)) : undefined
-		return plain.toZonedDateTime({ timeZone: blogConfig.timeZone, plainTime: time }).toInstant().toString()
-	}
-	catch {
-		return date
-	}
-}
-
-function getUrl(path: string | undefined) {
-	return new URL(path ?? '', blogConfig.url).toString()
-}
-
-export const GET: APIRoute = async () => {
-	const entries = await articles()
-	const posts = entries
-		.map(entry => ({ entry, post: summary(entry) }))
-		.sort((a, b) => (b.post.updated || '').localeCompare(a.post.updated || ''))
-		.slice(0, blogConfig.feed.limit)
-
-	const feedEntries = posts.map(({ post }) => {
-		const url = getUrl(post.path)
-		return {
-			id: url,
-			title: post.title,
-			updated: formatIsoDate(post.updated),
-			author: { name: blogConfig.author.name },
-			content: {
-				$type: 'html',
-				$: [
-					post.image && `<img src="${post.image}" alt="${post.title}" />`,
-					post.description && `<p>${post.description}</p>`,
-					`<a class="view-full" href="${url}" target="_blank">点击查看全文</a>`,
-				].filter(Boolean).join(' '),
-			},
-			link: { $href: url },
-			summary: post.description || undefined,
-			category: { $term: post.categories[0] },
-			published: formatIsoDate(post.date),
+		return Temporal.Instant.from(value).toString()
+	} catch {
+		try {
+			return Temporal.PlainDateTime.from(value.replace(' ', 'T')).toZonedDateTime(blog.timeZone).toInstant().toString()
+		} catch {
+			return undefined
 		}
-	})
+	}
+}
+
+export async function GET() {
+	const posts = (await articles()).map(summary)
+	const entries = posts.map(post => {
+		const href = new URL(post.path, blog.url).href
+		return {
+			id: href, title: post.title, link: { '@_href': href },
+			published: instant(post.date), updated: instant(post.updated) ?? instant(post.date) ?? instant(blog.timeEstablished)!,
+			summary: post.description,
+			category: post.categories.map(term => ({ '@_term': term })),
+		}
+	}).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 50)
 
 	const feed = {
-		$xmlns: 'http://www.w3.org/2005/Atom',
-		id: blogConfig.url,
-		title: blogConfig.title,
-		updated: formatIsoDate(Temporal.Now.zonedDateTimeISO(blogConfig.timeZone).toString()),
-		description: blogConfig.description,
-		author: {
-			name: blogConfig.author.name,
-			email: blogConfig.author.email,
-			uri: blogConfig.author.homepage,
-		},
-		link: [
-			{ $href: getUrl('atom.xml'), $rel: 'self' },
-			{ $href: blogConfig.url, $rel: 'alternate' },
-		],
-		language: blogConfig.language,
-		generator: {
-			$uri: 'https://github.com/hehaowen-Geek/blog',
-			$version: packageJson.version,
-			_: '2_haowen_V',
-		},
-		icon: blogConfig.favicon,
-		logo: blogConfig.author.avatar,
-		rights: `© ${Temporal.Now.plainDateISO().year} ${blogConfig.author.name}`,
-		subtitle: blogConfig.subtitle || blogConfig.description,
-		entry: feedEntries,
+		'@_xmlns': 'http://www.w3.org/2005/Atom',
+		'@_xml:lang': blog.language,
+		id: blog.url, title: blog.title, subtitle: blog.subtitle,
+		updated: entries[0]?.updated ?? instant(blog.timeEstablished),
+		author: { name: blog.author.name, email: blog.author.email, uri: blog.author.homepage },
+		icon: blog.favicon, logo: blog.author.avatar,
+		link: [{ '@_href': blog.url }, { '@_rel': 'self', '@_href': new URL('/atom.xml', blog.url).href }],
+		entry: entries,
 	}
-
-	const xml = builder.build({
-		'?xml': { $version: '1.0', $encoding: 'UTF-8' },
-		'?xml-stylesheet': blogConfig.feed.enableStyle ? { $type: 'text/xsl', $href: '/assets/atom.xsl' } : undefined,
-		feed,
-	})
-
-	return new Response(xml, {
+	const xml = new XmlBuilder({ ignoreAttributes: false }).build({feed})
+	return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/assets/atom.xsl"?>\n' + xml, {
 		headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' },
 	})
 }

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import profile from '../../app/profile'
+import profile from '../data/profile'
 import { articles, pathOf, summary } from '../lib/articles'
 
 export const prerender = true

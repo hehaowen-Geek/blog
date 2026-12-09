@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content'
-import feeds from '../../app/feeds'
+import groups from '../data/friends'
 import { myFeed } from '../../blog.config'
 import Site from '../layouts/Site.astro'
 import Comments from '../components/Comments.astro'
@@ -9,7 +9,6 @@ import ArticleTools from '../components/ArticleTools.astro'
 const entry = await getEntry('pages', 'link')
 const body = entry && await render(entry)
 const Content = body?.Content
-const groups = feeds as Array<{ name: string, desc?: string, entries: Array<{ author: string, sitenick?: string, title?: string, desc?: string, link: string, feed?: string, icon?: string, avatar?: string }> }>
 const total = groups.reduce((count, group) => count + group.entries.length, 0)
 ---
 <Site title="友链">
