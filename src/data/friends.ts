@@ -1,5 +1,5 @@
-import directory from './friend-directory.json'
 import { myFeed } from '../../blog.config'
+import directory from './friend-directory.json'
 
 export interface Friend {
 	author: string

@@ -1,11 +1,11 @@
-import { defineConfig } from 'astro/config'
 import vue from '@astrojs/vue'
-import remarkMdc from 'remark-mdc'
-import remarkMath from 'remark-math'
+import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
-import mdcHtml from './src/markdown/mdc-html.mjs'
+import remarkMath from 'remark-math'
+import remarkMdc from 'remark-mdc'
 import blog from './blog.config.ts'
 import { articleRedirects } from './src/lib/article-redirects.mjs'
+import mdcHtml from './src/markdown/mdc-html.mjs'
 
 export default defineConfig({
 	site: blog.url,

@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { defineCollection } from 'astro:content'
 
 const date = z.union([z.string(), z.date().transform(value => value.toISOString())])
 const pages = defineCollection({

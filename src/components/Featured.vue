@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
 import type { Summary } from '../lib/articles'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 const props = defineProps<{ posts: Summary[] }>()
 const track = ref<HTMLElement>()
 const paused = ref(false)
@@ -55,32 +55,32 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-<section
-	class="feature"
-	aria-roledescription="carousel"
-	aria-label="精选文章"
-	@mouseenter="paused = true"
-	@mouseleave="paused = false"
-	@focusin="paused = true"
-	@focusout="paused = false"
->
-	<header class="feature-head">
-		<small class="feature-label">精选文章</small>
-		<span class="feature-hint">滚轮横向滑动</span>
-	</header>
-	<div ref="track" class="feature-track" @wheel="onWheel" @scroll.passive="normalize">
-		<a
-			v-for="(post, index) in items"
-			:key="index"
-			class="feature-card"
-			:class="{ 'no-image': !post.image }"
-			:href="post.path"
-			:tabindex="index < posts.length ? 0 : -1"
-			:aria-hidden="index >= posts.length"
-		>
-			<img v-if="post.image" :src="post.image" alt="" loading="lazy"/>
-			<span class="feature-card-title">{{ post.title }}</span>
-		</a>
-	</div>
-</section>
+  <section
+    class="feature"
+    aria-roledescription="carousel"
+    aria-label="精选文章"
+    @mouseenter="paused = true"
+    @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
+  >
+    <header class="feature-head">
+      <small class="feature-label">精选文章</small>
+      <span class="feature-hint">滚轮横向滑动</span>
+    </header>
+    <div ref="track" class="feature-track" @wheel="onWheel" @scroll.passive="normalize">
+      <a
+        v-for="(post, index) in items"
+        :key="index"
+        class="feature-card"
+        :class="{ 'no-image': !post.image }"
+        :href="post.path"
+        :tabindex="index < posts.length ? 0 : -1"
+        :aria-hidden="index >= posts.length"
+      >
+        <img v-if="post.image" :src="post.image" alt="" loading="lazy">
+        <span class="feature-card-title">{{ post.title }}</span>
+      </a>
+    </div>
+  </section>
 </template>

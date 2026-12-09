@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content'
+import type {CollectionEntry} from 'astro:content';
+import {  getCollection } from 'astro:content'
 import readingTime from 'reading-time'
 import blog from '../../blog.config'
 
@@ -6,7 +7,7 @@ export type Page = CollectionEntry<'pages'>
 export function pathOf(entry: Page) {
 	if (entry.data.permalink) return entry.data.permalink
 	const stem = entry.id.replace(/^posts\//, '')
-	return '/' + stem.normalize('NFC')
+	return `/${stem.normalize('NFC')}`
 }
 
 export async function articles(prefix = 'posts/') {

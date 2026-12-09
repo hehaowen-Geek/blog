@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
 import type { Summary } from '../lib/articles'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 const props = defineProps<{ posts: Summary[], archive?: boolean }>()
-const category = ref(''), sort = ref<'date' | 'updated'>('date'), ascending = ref(false), page = ref(1)
+const category = ref(''); const sort = ref<'date' | 'updated'>('date'); const ascending = ref(false); const page = ref(1)
 const categories = computed(() => [...new Set(props.posts.map(p => p.categories[0]))])
 const filtered = computed(() => props.posts.filter(p => !category.value || p.categories[0] === category.value)
 	.sort((a,b) => (ascending.value ? 1 : -1) * a[sort.value].localeCompare(b[sort.value])))
@@ -28,16 +28,50 @@ onMounted(() => { read(); addEventListener('popstate', read) })
 onUnmounted(() => removeEventListener('popstate', read))
 </script>
 <template>
-<div class="listing" :class="{ archive }"><header class="list-tools"><h1>{{ archive ? '文章归档' : '最新文章' }}</h1><div>
-<select v-model="category" aria-label="按分类筛选" @change="update()"><option value="">全部分类</option><option v-for="item in categories" :key="item">{{ item }}</option></select>
-<select v-model="sort" aria-label="文章排序" @change="update()"><option value="date">创建日期</option><option value="updated">更新日期</option></select>
-<button :aria-label="ascending ? '切换为降序' : '切换为升序'" @click="ascending = !ascending; update()">{{ ascending ? '↑' : '↓' }}</button></div></header>
-<template v-for="(post, i) in visible" :key="post.path">
-	<h2 v-if="archive && (!i || visible[i-1][sort].slice(0,4) !== post[sort].slice(0,4))">{{ post[sort].slice(0,4) }}</h2>
-	<article class="post-row"><div><small>{{ post[sort].slice(0,10) }} · {{ post.categories.join(' / ') }} · {{ post.words }} 字</small><h2><a :href="post.path">{{ post.title }}</a></h2><p v-if="!archive">{{ post.description }}</p></div>
-	<a v-if="!archive && post.image" :href="post.path" :aria-label="post.title" tabindex="-1"><img :src="post.image" alt="" loading="lazy"></a></article>
-</template>
-<p v-if="!visible.length">暂无文章。</p>
-<nav v-if="!archive && total > 1" class="pager" aria-label="文章分页"><button :disabled="page === 1" @click="update(page-1)">上一页</button><span>{{ page }} / {{ total }}</span><button :disabled="page === total" @click="update(page+1)">下一页</button></nav>
-</div>
+  <div class="listing" :class="{ archive }">
+    <header class="list-tools">
+      <h1>{{ archive ? '文章归档' : '最新文章' }}</h1><div>
+        <select v-model="category" aria-label="按分类筛选" @change="update()">
+          <option value="">
+            全部分类
+          </option><option v-for="item in categories" :key="item">
+            {{ item }}
+          </option>
+        </select>
+        <select v-model="sort" aria-label="文章排序" @change="update()">
+          <option value="date">
+            创建日期
+          </option><option value="updated">
+            更新日期
+          </option>
+        </select>
+        <button :aria-label="ascending ? '切换为降序' : '切换为升序'" @click="ascending = !ascending; update()">
+          {{ ascending ? '↑' : '↓' }}
+        </button>
+      </div>
+    </header>
+    <template v-for="(post, i) in visible" :key="post.path">
+      <h2 v-if="archive && (!i || visible[i - 1][sort].slice(0,4) !== post[sort].slice(0,4))">
+        {{ post[sort].slice(0,4) }}
+      </h2>
+      <article class="post-row">
+        <div>
+          <small>{{ post[sort].slice(0,10) }} · {{ post.categories.join(' / ') }} · {{ post.words }} 字</small><h2><a :href="post.path">{{ post.title }}</a></h2><p v-if="!archive">
+            {{ post.description }}
+          </p>
+        </div>
+        <a v-if="!archive && post.image" :href="post.path" :aria-label="post.title" tabindex="-1"><img :src="post.image" alt="" loading="lazy"></a>
+      </article>
+    </template>
+    <p v-if="!visible.length">
+      暂无文章。
+    </p>
+    <nav v-if="!archive && total > 1" class="pager" aria-label="文章分页">
+      <button :disabled="page === 1" @click="update(page - 1)">
+        上一页
+      </button><span>{{ page }} / {{ total }}</span><button :disabled="page === total" @click="update(page + 1)">
+        下一页
+      </button>
+    </nav>
+  </div>
 </template>

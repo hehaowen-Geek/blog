@@ -38,7 +38,7 @@ export async function GET() {
 		entry: entries,
 	}
 	const xml = new XmlBuilder({ ignoreAttributes: false }).build({feed})
-	return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/assets/atom.xsl"?>\n' + xml, {
+	return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/assets/atom.xsl"?>\n${xml}`, {
 		headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' },
 	})
 }

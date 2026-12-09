@@ -8,3 +8,6 @@ allowBuilds:
   vue-demi: true
 
 engineStrict: true
+shellEmulator: true
+
+trustPolicy: no-downgrade

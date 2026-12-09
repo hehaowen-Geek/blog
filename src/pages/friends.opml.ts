@@ -1,7 +1,7 @@
+import type { Friend } from '../data/friends'
 import XmlBuilder from 'fast-xml-builder'
 import blog, { myFeed } from '../../blog.config'
 import groups from '../data/friends'
-import type { Friend } from '../data/friends'
 
 export function GET() {
 	const feeds = new Map<string, Friend>()
@@ -14,7 +14,7 @@ export function GET() {
 		opml: {
 			'@_version': '2.0',
 			head: {
-				title: blog.title + '的友链订阅',
+				title: `${blog.title}的友链订阅`,
 				dateModified: new Date().toUTCString(),
 				ownerName: blog.author.name,
 				ownerEmail: blog.author.email,

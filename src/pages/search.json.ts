@@ -10,7 +10,7 @@ function plainText(markdown: string) {
 		.replace(/`[^`]*`/g, ' ')
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-		.replace(/^:::*[a-z-]+.*$/gm, ' ')
+		.replace(/^:{2,}[a-z-].*$/gm, ' ')
 		.replace(/^#+\s.*$/gm, ' ')
 		.replace(/[>*_~|]/g, ' ')
 		.replace(/\s+/g, ' ')
@@ -30,14 +30,14 @@ export const GET: APIRoute = async () => {
 	})
 	documents.push({
 		id: '/about',
-		title: profile.name + ' · 个人简介',
+		title: `${profile.name} · 个人简介`,
 		section: '关于我',
 		content: [
 			profile.intro, profile.affiliation, profile.major,
-			...profile.education.map(item => item.institution + ' ' + item.detail),
-			...[...profile.interests, ...profile.projects].map(item => item.title + ' ' + item.description),
+			...profile.education.map(item => `${item.institution} ${item.detail}`),
+			...[...profile.interests, ...profile.projects].map(item => `${item.title} ${item.description}`),
 			...[...profile.publications, ...profile.awards, ...profile.certifications, ...profile.training]
-				.map(item => item.title + ' ' + item.detail),
+				.map(item => `${item.title} ${item.detail}`),
 		].join('\n'),
 	})
 	return new Response(JSON.stringify(documents), {

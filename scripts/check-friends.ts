@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises'
+import process from 'node:process'
 import { createInterface } from 'node:readline/promises'
 import groups from '../src/data/friends'
 
@@ -24,11 +25,11 @@ const results = await Promise.all(sites.map(async site => {
 console.table(results)
 if (all) {
 	await mkdir('logs', {recursive: true})
-	const base = 'logs/feeds-check-' + Date.now()
-	const csv = results.map(row => Object.values(row).map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(','))
+	const base = `logs/feeds-check-${Date.now()}`
+	const csv = results.map(row => Object.values(row).map(cell => `"${String(cell).replaceAll('"', '""')}"`).join(','))
 	await Promise.all([
-		writeFile(base + '.csv', ['url,status,server,ms', ...csv].join('\n')),
-		writeFile(base + '.log', JSON.stringify(results, null, 2)),
+		writeFile(`${base}.csv`, ['url,status,server,ms', ...csv].join('\n')),
+		writeFile(`${base}.log`, JSON.stringify(results, null, 2)),
 	])
 	console.log(base)
 }

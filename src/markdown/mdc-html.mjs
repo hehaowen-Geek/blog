@@ -127,13 +127,13 @@ const transforms = {
 	key(node, slots) {
 		return element('kbd', {}, slots.get('default') ?? [])
 	},
-	'emoji-clock'(node, slots) {
+	'emoji-clock': function(node, slots) {
 		return element('span', { class: 'emoji-clock' }, slots.get('default') ?? [])
 	},
 	blur(node, slots) {
 		return element('span', { class: 'blur' }, slots.get('default') ?? [text(stringify(node.properties?.text))])
 	},
-	'link-card'(node, slots) {
+	'link-card': function(node, slots) {
 		const { link = '', title = '', description = '', icon } = node.properties ?? {}
 		return element('a', { class: 'link-card', href: stringify(link) }, [
 			element('span', { class: 'link-card-info' }, [
@@ -143,7 +143,7 @@ const transforms = {
 			...slots.get('icon') ?? (icon ? [element('img', { src: stringify(icon), alt: '', loading: 'lazy' })] : []),
 		])
 	},
-	'link-banner'(node, slots) {
+	'link-banner': function(node) {
 		const { link = '', title = '', description = '', banner } = node.properties ?? {}
 		return element('a', { class: 'link-banner', href: stringify(link) }, [
 			...(banner ? [element('img', { class: 'banner-bg', src: stringify(banner), alt: '', loading: 'lazy' })] : []),
@@ -153,7 +153,7 @@ const transforms = {
 			]),
 		])
 	},
-	'video-embed'(node) {
+	'video-embed': function(node) {
 		const { type = 'raw', id = '', poster, ratio = '16 / 9' } = node.properties ?? {}
 		const videoId = stringify(id)
 		const kind = stringify(type)
@@ -174,7 +174,7 @@ const transforms = {
 		}
 		return element('p', {}, [element('a', { href: stringify(videoId), class: 'mdc-link' }, [text(`视频：${videoId}`)])])
 	},
-	'music-score'(node) {
+	'music-score': function(node) {
 		return element('pre', { class: 'music-score' }, [text(stringify(node.properties?.abc))])
 	},
 	chat(node, slots) {
@@ -205,10 +205,10 @@ const transforms = {
 				: []),
 		])
 	},
-	'card-list'(node, slots) {
+	'card-list': function(node, slots) {
 		return element('div', { class: 'card-list' }, slots.get('default') ?? [])
 	},
-	'feed-card'(node) {
+	'feed-card': function(node) {
 		const { link = '', title, sitenick, author, desc = '', icon, avatar } = node.properties ?? {}
 		const image = icon || avatar
 		return element('a', { class: 'feed-card', href: stringify(link) }, [
@@ -219,7 +219,7 @@ const transforms = {
 			]),
 		])
 	},
-	'feed-group'(node, slots) {
+	'feed-group': function(node, slots) {
 		return element('div', { class: 'feed-group' }, slots.get('default') ?? [])
 	},
 	copy(node) {
@@ -227,7 +227,7 @@ const transforms = {
 			element('code', {}, [text(stringify(node.properties?.code))]),
 		])
 	},
-	'md-title'(node, slots) {
+	'md-title': function(node, slots) {
 		return element('div', { class: 'md-title' }, slots.get('default') ?? [])
 	},
 }

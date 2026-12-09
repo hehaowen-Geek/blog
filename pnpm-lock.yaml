@@ -45,6 +45,9 @@ importers:
       '@antfu/eslint-config':
         specifier: ^8.2.0
         version: 8.2.0(@typescript-eslint/rule-tester@8.59.1(eslint@10.3.0)(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.59.1(typescript@6.0.3))(@typescript-eslint/utils@8.59.1(eslint@10.3.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.33)(eslint@10.3.0)(typescript@6.0.3)
+      '@stylistic/stylelint-plugin':
+        specifier: 5.1.0
+        version: 5.1.0(stylelint@17.10.0(typescript@6.0.3))
       '@zinkawaii/stylelint-config':
         specifier: ^0.4.0
         version: 0.4.0(postcss-html@1.8.1)(postcss@8.5.13)(stylelint@17.10.0(typescript@6.0.3))
@@ -54,6 +57,15 @@ importers:
       stylelint:
         specifier: ^17.10.0
         version: 17.10.0(typescript@6.0.3)
+      stylelint-config-html:
+        specifier: 1.1.0
+        version: 1.1.0(postcss-html@1.8.1)(stylelint@17.10.0(typescript@6.0.3))
+      stylelint-config-standard-scss:
+        specifier: 17.0.0
+        version: 17.0.0(postcss@8.5.13)(stylelint@17.10.0(typescript@6.0.3))
+      stylelint-order:
+        specifier: 7.0.1
+        version: 7.0.1(stylelint@17.10.0(typescript@6.0.3))
       tsx:
         specifier: ^4.21.0
         version: 4.21.0
@@ -1651,9 +1663,6 @@ packages:
 
   es-module-lexer@2.1.0:
     resolution: {integrity: sha512-n27zTYMjYu1aj4MjCWzSP7G9r75utsaoc8m61weK+W8JMBGGQybd43GstCXZ3WNmSFtGT9wi59qQTW6mhTR5LQ==}
-
-  es-toolkit@1.46.1:
-    resolution: {integrity: sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==}
 
   esbuild@0.27.7:
     resolution: {integrity: sha512-IxpibTjyVnmrIQo5aqNpCgoACA/dTKLTlhMHihVHhdkxKyPO1uBBthumT0rdHmcsk9uMonIWS0m4FljWzILh3w==}
@@ -5026,8 +5035,6 @@ snapshots:
   error-stack-parser-es@1.0.5: {}
 
   es-module-lexer@2.1.0: {}
-
-  es-toolkit@1.46.1: {}
 
   esbuild@0.27.7:
     optionalDependencies:
