@@ -69,7 +69,18 @@ const footerGroups = [
 </div>
 </div>
 </footer>
-<script is:inline defer src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js"></script>
+<script>
+	function loadStats() {
+		const script = document.createElement('script')
+		script.src = 'https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js'
+		script.async = true
+		document.body.append(script)
+	}
+	if (document.readyState === 'complete')
+		loadStats()
+	else
+		window.addEventListener('load', loadStats, { once: true })
+</script>
 <script>
 	const uptime = document.querySelector<HTMLElement>('#site-uptime')
 	if (uptime) {

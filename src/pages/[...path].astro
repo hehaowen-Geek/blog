@@ -5,6 +5,7 @@ import Comments from '../components/Comments.astro'
 import ArticleTools from '../components/ArticleTools.astro'
 import { articles, pathOf, summary } from '../lib/articles'
 import { articleRedirects } from '../lib/article-redirects.mjs'
+import { imageVariant } from '../lib/images'
 import blog from '../../blog.config'
 import 'katex/dist/katex.min.css'
 export async function getStaticPaths() {
@@ -57,7 +58,7 @@ const jsonLd = JSON.stringify({
 	{outline.map(h => <a class:list={[{ sub: h.depth === 3 }]} href={'#' + h.slug}>{h.text}</a>)}
 </nav>}
 <article class="paper" aria-label={post.title}>
-{post.image && <img class="cover" src={post.image} alt="" decoding="async"/>}
+{post.image && <img class="cover" src={imageVariant(post.image, 'cover')} alt="" decoding="async"/>}
 <div class="prose"><Content/></div><ArticleTools/>
 {entry.data.references?.length && <section><h2>参考链接</h2><ul>{entry.data.references.map(r => <li><a href={r.link}>{r.title}</a></li>)}</ul></section>}
 <footer><p class="meta">{post.tags.map((t, i) => <Fragment>{i > 0 ? ' · ' : ''}<a href={`/archive?tag=${encodeURIComponent(t)}`}>{t}</a></Fragment>)}</p><p>本文采用 <a href={blog.copyright.url}>{blog.copyright.abbr}</a> 许可协议，转载请注明出处。</p>

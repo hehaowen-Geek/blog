@@ -3,7 +3,7 @@ title: Windows系统优化
 description: 从启动项、软件管理到桌面体验，整理 Windows 11 的优化思路与 11 款实用工具，让系统更清爽、操作更顺手。
 date: 2026-06-11 22:32:13
 updated: 2026-11-01
-image: https://img.hehaowen.com.cn/image/pictures/Wallpaper%20Windows%2011.jpg
+image: /images/windows.jpg
 categories: [杂谈]
 tags: [Windows, 系统优化, 实用工具]
 draft: false

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Summary } from '../lib/articles'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { imageVariant } from '../lib/images'
 const props = defineProps<{ posts: Summary[] }>()
 const track = ref<HTMLElement>()
 const paused = ref(false)
@@ -78,7 +79,14 @@ onUnmounted(() => clearInterval(timer))
         :tabindex="index < posts.length ? 0 : -1"
         :aria-hidden="index >= posts.length"
       >
-        <img v-if="post.image" :src="post.image" alt="" loading="lazy">
+        <img
+          v-if="post.image"
+          :src="imageVariant(post.image, 'thumb')"
+          alt=""
+          :loading="index < posts.length ? 'eager' : 'lazy'"
+          :fetchpriority="index === 0 ? 'high' : undefined"
+          decoding="async"
+        >
         <span class="feature-card-title">{{ post.title }}</span>
       </a>
     </div>

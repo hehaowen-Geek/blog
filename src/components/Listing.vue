@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Summary } from '../lib/articles'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { imageVariant } from '../lib/images'
 const props = defineProps<{ posts: Summary[], archive?: boolean }>()
 const category = ref(''); const tag = ref(''); const sort = ref<'date' | 'updated'>('date'); const ascending = ref(false); const page = ref(1)
 const categories = computed(() => [...new Set(props.posts.flatMap(p => p.categories))])
@@ -68,7 +69,7 @@ onUnmounted(() => removeEventListener('popstate', read))
             {{ post.description }}
           </p>
         </div>
-        <a v-if="!archive && post.image" :href="post.path" :aria-label="post.title" tabindex="-1"><img :src="post.image" alt="" loading="lazy"></a>
+        <a v-if="!archive && post.image" :href="post.path" :aria-label="post.title" tabindex="-1"><img :src="imageVariant(post.image, 'thumb')" alt="" loading="lazy" decoding="async"></a>
       </article>
     </template>
     <p v-if="!visible.length">
